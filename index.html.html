@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo Primeira Camada | Destrave suas Soft Skills</title>
+<meta name="description" content="O método estruturado em pílulas de 5 a 10 minutos para destravar comunicação, negociação, feedback e liderança. EAD gravado, certificado automático.">
+
+<!-- Favicon: símbolo da marca (versão plana p/ tamanhos pequenos, conforme manual) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='15' y='41' width='34' height='10' rx='5' fill='%237E9DD1' opacity='.3'/%3E%3Crect x='12' y='29' width='40' height='10' rx='5' fill='%237E9DD1' opacity='.58'/%3E%3Crect x='10' y='17' width='44' height='11' rx='5.5' fill='%23FF8A63'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     TOKENS  (alinhados ao Manual da Marca Primeira Camada)
+     ============================================================ */
+  :root{
+    --ink-0:#0A0E16;         /* fundo escuro / território da marca  */
+    --ink-1:#0E1420;         /* seções alternadas                   */
+    --ink-2:#141C2B;         /* superfícies / cards                 */
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.18);
+    --paper:#F5F2EB;         /* "tinta clara" — texto sobre escuro  */
+    --mist:#AEB6C4;          /* texto secundário                    */
+    --muted:#7C879A;         /* rótulos / dados                     */
+    --coral:#F66D44;         /* acento · CTA · faísca               */
+    --coral-deep:#C94E29;    /* base do gradiente · hover           */
+    --navy-tint:#7E9DD1;
+
+    --scrim: 8, 11, 18;      /* cor única dos overlays (RGB)        */
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 22px 50px -18px rgba(0,0,0,.7);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--ink-0);
+    color:var(--mist);
+    font-size:17px;line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--coral);color:#fff;}
+  :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px;}
+
+  h1,h2,h3{
+    font-family:'Fraunces',Georgia,'Times New Roman',serif;
+    color:var(--paper);line-height:1.1;font-weight:600;
+    letter-spacing:-.008em;text-wrap:balance;
+  }
+  /* Fraunces é um display "wonky": no tamanho grande (opsz alto) o "f"
+     ganha um gancho calígrafo bem inclinado. Fixamos WONK/SOFT em 0 e
+     puxamos o eixo óptico para ~22 (corte mais próximo do texto) ->
+     "f"/"g" retos e sólidos, mantendo a serifada da marca. */
+  h1,h2,h3,.section-head h2,.problem-quote,.faq-q,.offer-card .main-price,
+  .logo-word b,.footer-sig .sig-word b{
+    font-optical-sizing:auto;
+    font-variation-settings:"opsz" 22, "WONK" 0, "SOFT" 0;
+    font-variant-ligatures:none;
+    font-style:normal;
+  }
+
+  .container{max-width:1160px;margin:0 auto;padding:0 24px;}
+  section{position:relative;padding:96px 0;}
+
+  /* eyebrow / pill */
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(246,109,68,.10);
+    border:1px solid rgba(246,109,68,.35);
+    color:var(--coral);
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;
+    padding:7px 15px;border-radius:100px;
+  }
+  .section-head{max-width:680px;margin:0 auto 52px;text-align:center;}
+  .section-head h2{font-size:clamp(27px,3.8vw,40px);margin-bottom:14px;}
+  .section-head p{color:var(--mist);font-size:16.5px;}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Inter',sans-serif;font-weight:700;font-size:15.5px;
+    padding:16px 30px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+    background:linear-gradient(180deg,var(--coral) 0%,var(--coral-deep) 100%);
+    color:#fff;
+    box-shadow:0 10px 30px -8px rgba(246,109,68,.55);
+    transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(246,109,68,.7);}
+  .btn.block{width:100%;}
+  .btn.ghost{
+    background:rgba(255,255,255,.06);border-color:var(--line-strong);color:var(--paper);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);transform:none;}
+
+  /* ============================================================
+     NAVBAR
+     ============================================================ */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(8,11,18,.30);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .navbar.scrolled{background:rgba(8,11,18,.82);border-bottom-color:var(--line);}
+  .navbar .container{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  /* lockup horizontal oficial: símbolo + nome + tag (Manual da Marca) */
+  .logo{display:flex;align-items:center;gap:13px;cursor:pointer;}
+  .mark{display:block;overflow:visible;}
+  .logo .mark{width:38px;height:38px;flex:none;}
+  .logo-word{display:flex;flex-direction:column;line-height:1;}
+  .logo-word b{
+    font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--paper);letter-spacing:-.01em;
+  }
+  .logo-word span{
+    font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--coral);margin-top:5px;
+  }
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--mist);
+    text-transform:uppercase;letter-spacing:.12em;transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--coral);}
+  .nav-right{display:flex;align-items:center;gap:30px;}
+  .navbar .btn{padding:11px 22px;font-size:13px;box-shadow:none;}
+  .navbar .btn:hover{transform:none;}
+  @media (max-width:860px){.nav-links{display:none;}}
+
+  /* ============================================================
+     1. HERO + BACKGROUND (Muro.jpg)
+     ------------------------------------------------------------
+     Imagem RETRATO; escalador ~no centro (50% / ~48%).
+     cover + position 50% 42% mantém o escalador enquadrado
+     quando topo/rodapé são cortados em telas largas.
+     100svh evita o "pulo" da barra de endereço no mobile.
+     ============================================================ */
+  .hero{
+    position:relative;
+    isolation:isolate;
+    min-height:100svh;
+    display:flex;align-items:center;
+    padding:130px 0 100px;
+    overflow:hidden;
+    background-image:url('img/muro.jpg');
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:50% 42%;
+    /* background-attachment:fixed -> evitado: instável no iOS */
+  }
+  /* 2. OVERLAY DE CONTRASTE:
+     (a) horizontal escurece o céu claro à esquerda (onde vai o texto);
+     (b) vinheta vertical no rodapé emenda com a próxima seção. */
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(100deg,
+        rgba(var(--scrim), .88) 0%,
+        rgba(var(--scrim), .60) 30%,
+        rgba(var(--scrim), .26) 55%,
+        rgba(var(--scrim), .10) 74%,
+        rgba(var(--scrim), .40) 100%),
+      linear-gradient(180deg,
+        rgba(var(--scrim), 0) 52%,
+        var(--ink-0) 100%);
+  }
+  .hero__inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
+
+  /* 3. CONTEÚDO: card só na faixa esquerda (área de respiro / céu).
+     ~560px deixa a metade direita livre -> escalador ao lado do texto. */
+  .hero__card{
+    max-width:560px;
+    padding:clamp(28px,3.4vw,46px);
+    border-radius:22px;
+    /* 4. GLASSMORPHISM — tint ESCURO translúcido (não branco):
+       texto legível tanto sobre o céu quanto sobre a rocha. */
+    background:rgba(14,20,32,.42);
+    backdrop-filter:blur(20px) saturate(135%);
+    -webkit-backdrop-filter:blur(20px) saturate(135%);
+    border:1px solid var(--line-strong);
+    box-shadow:0 24px 60px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.10);
+    animation:heroIn .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .hero__card{background:rgba(10,14,22,.85);}
+  }
+  .hero__eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--coral);
+  }
+  .hero__eyebrow::before{content:"";width:26px;height:1px;background:var(--coral);}
+  .hero__title{font-size:clamp(34px,4.6vw,58px);margin:20px 0 0;}
+  .hero__title span{color:var(--coral);}
+  .hero__subtitle{margin:20px 0 0;max-width:46ch;font-size:clamp(15px,1.5vw,18px);line-height:1.6;color:var(--paper);opacity:.86;}
+  .hero__actions{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+  .hero__trust{
+    margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
+    list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;
+    font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;color:var(--mist);
+  }
+  .hero__trust li{display:flex;align-items:center;gap:8px;}
+  .hero__trust b{color:var(--paper);font-weight:500;}
+  .hero__cue{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(245,242,235,.55);animation:bob 2.4s ease-in-out infinite;
+  }
+
+  /* ============================================================
+     MARQUEE
+     ============================================================ */
+  .marquee-section{background:var(--coral);overflow:hidden;padding:15px 0;border-top:1px solid rgba(0,0,0,.25);border-bottom:1px solid rgba(0,0,0,.25);}
+  .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;}
+  .marquee-group{display:flex;}
+  .marquee-track span{
+    display:inline-flex;align-items:center;gap:14px;white-space:nowrap;
+    font-family:'IBM Plex Mono',monospace;font-weight:600;text-transform:uppercase;
+    font-size:13px;color:#2a0e05;padding:0 26px;letter-spacing:.08em;
+  }
+
+  /* ============================================================
+     PROBLEMA
+     ============================================================ */
+  .problema{background:var(--ink-1);}
+  .problema-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:linear-gradient(180deg, rgba(8,11,18,.88) 0%, rgba(8,11,18,.95) 100%), url('img/dor-pos-pandemia.jpg');
+    background-size:cover;background-position:center;
+  }
+  .problema .container{position:relative;z-index:1;}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .problem-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--line);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-radius:16px;padding:30px 26px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .problem-card:hover{border-color:var(--coral);transform:translateY(-6px);}
+  .problem-card .icon{font-size:28px;margin-bottom:14px;display:block;}
+  .problem-card h3{font-size:19px;margin-bottom:10px;}
+  .problem-card p{color:var(--mist);font-size:14.5px;}
+  .problem-quote{
+    margin:52px auto 0;text-align:center;max-width:760px;
+    font-family:'Fraunces',serif;font-size:clamp(19px,2.5vw,27px);font-weight:500;color:var(--paper);
+    line-height:1.35;
+  }
+  .problem-quote span{color:var(--coral);}
+
+  /* ============================================================
+     MÓDULOS / FLIP CARDS
+     ============================================================ */
+  .modulos{background:var(--ink-0);}
+  .flip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .flip-card{perspective:1000px;height:280px;cursor:pointer;}
+  .flip-card-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .6s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card:hover .flip-card-inner,
+  .flip-card.is-flipped .flip-card-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .flip-front{
+    background-image:linear-gradient(180deg, rgba(8,11,18,.10) 0%, rgba(8,11,18,.93) 100%), var(--mod-bg);
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    border:1px solid var(--line);
+    justify-content:flex-end;padding:20px;
+  }
+  .flip-front .mod-tag{
+    align-self:flex-start;background:rgba(246,109,68,.18);color:var(--coral);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;
+    padding:4px 10px;border-radius:100px;margin-bottom:10px;
+  }
+  .flip-front .mod-num{
+    position:absolute;top:16px;right:18px;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:rgba(255,255,255,.55);font-weight:500;
+  }
+  .flip-front h3{font-size:16.5px;line-height:1.25;margin-bottom:8px;}
+  .flip-front p{font-size:12.5px;color:#cdd3dd;}
+  .flip-back{
+    background:var(--ink-2);border:1px solid var(--coral);
+    transform:rotateY(180deg);padding:22px 20px;justify-content:center;
+  }
+  .flip-back .mod-tag-back{
+    font-family:'IBM Plex Mono',monospace;color:var(--coral);font-size:10.5px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;
+  }
+  .flip-back ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .flip-back li{font-size:12.8px;color:#dfe3ea;padding-left:18px;position:relative;}
+  .flip-back li::before{content:"▸";position:absolute;left:0;color:var(--coral);font-weight:700;}
+  .flip-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;font-family:'IBM Plex Mono',monospace;letter-spacing:.03em;}
+
+  /* ============================================================
+     ECOSSISTEMA
+     ============================================================ */
+  .ecosistema{background:var(--ink-0);}
+  .eco-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:linear-gradient(180deg, rgba(8,11,18,.92) 0%, rgba(8,11,18,.96) 100%), url('img/ecossistema-completo.jpg');
+    background-size:cover;background-position:center;
+  }
+  .ecosistema .container{position:relative;z-index:1;}
+  .eco-track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;}
+  .eco-track::before{
+    content:"";position:absolute;top:64px;left:12%;right:12%;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line-strong) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .eco-card{
+    position:relative;z-index:1;
+    background:rgba(20,28,43,.78);border:1px solid var(--line);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-radius:18px;padding:30px 24px;text-align:center;
+  }
+  .eco-card.current{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral), 0 22px 50px -18px rgba(246,109,68,.35);}
+  .eco-step-badge{
+    width:54px;height:54px;border-radius:50%;background:var(--ink-2);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 18px;
+  }
+  .eco-card.current .eco-step-badge{border-color:var(--coral);background:rgba(246,109,68,.12);}
+  .eco-card .eco-phase{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;
+  }
+  .eco-card h3{font-size:19px;margin-bottom:10px;}
+  .eco-card p{font-size:13.5px;color:var(--mist);margin-bottom:16px;}
+  .eco-price{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--paper);}
+  .eco-price span{color:var(--coral);}
+  .eco-current-flag{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--coral);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;
+    padding:5px 14px;border-radius:100px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;
+  }
+
+  /* ============================================================
+     OFERTA + FAQ
+     ============================================================ */
+  .oferta{background:var(--ink-1);}
+  .offer-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start;}
+  .offer-card{
+    background:linear-gradient(180deg,#131b29,#0b111c);
+    border:1px solid var(--line);border-radius:22px;padding:38px 32px;
+    position:sticky;top:100px;box-shadow:var(--shadow);
+  }
+  .offer-card .anchor-price{color:var(--muted);font-size:14.5px;text-decoration:line-through;}
+  .offer-card .main-price{font-family:'Fraunces',serif;font-size:52px;font-weight:600;color:var(--coral);margin:8px 0 2px;letter-spacing:-.02em;}
+  .offer-card .installment{color:var(--mist);font-size:14.5px;margin-bottom:24px;}
+  .offer-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+  .offer-card li{font-size:13.8px;color:#dfe3ea;padding-left:22px;position:relative;}
+  .offer-card li::before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:800;}
+  .offer-card .safe-note{text-align:center;font-size:11.5px;color:var(--muted);margin-top:14px;font-family:'IBM Plex Mono',monospace;}
+  .offer-card .tag{margin-bottom:16px;}
+
+  .faq-item{border-bottom:1px solid var(--line);padding:20px 0;}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+    font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--paper);
+  }
+  .faq-q .plus{color:var(--coral);font-size:20px;transition:transform .3s;flex:none;margin-left:16px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-item.open .faq-a{max-height:240px;}
+  .faq-a p{padding-top:12px;color:var(--mist);font-size:13.8px;}
+
+  /* ============================================================
+     FOOTER + STICKY CTA
+     ============================================================ */
+  footer{
+    padding:44px 0;color:var(--muted);font-size:12.5px;
+    border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;
+  }
+  .footer-inner{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;}
+  .footer-sig{display:flex;align-items:center;gap:13px;}
+  .footer-sig .mark{width:40px;height:40px;flex:none;}
+  .footer-sig .sig-word{display:flex;flex-direction:column;line-height:1;text-align:left;}
+  .footer-sig .sig-word b{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--paper);letter-spacing:-.01em;}
+  .footer-sig .sig-word span{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral);margin-top:5px;}
+  footer p{max-width:52ch;}
+  footer .coral-dot{color:var(--coral);}
+
+  .sticky-cta{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;
+    background:rgba(10,14,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .sticky-cta .price-mini{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--paper);}
+  .sticky-cta .price-mini span{color:var(--coral);}
+  .sticky-cta .btn{padding:12px 20px;font-size:13.5px;box-shadow:none;}
+  .sticky-cta .btn:hover{transform:none;}
+
+  /* ============================================================
+     RESPONSIVO
+     ============================================================ */
+  @media (max-width:980px){
+    section{padding:70px 0;}
+    .flip-grid{grid-template-columns:repeat(3,1fr);}
+    .problem-grid{grid-template-columns:1fr;}
+    .eco-track{grid-template-columns:1fr;}
+    .eco-track::before{display:none;}
+    .offer-wrap{grid-template-columns:1fr;}
+    .offer-card{position:static;}
+    .sticky-cta{display:flex;}
+  }
+  @media (max-width:768px){
+    .hero{align-items:flex-end;padding:100px 0 40px;background-position:58% 36%;}
+    .hero::before{
+      background:linear-gradient(180deg, rgba(var(--scrim), .32) 0%, rgba(var(--scrim), .58) 46%, var(--ink-0) 100%);
+    }
+    .hero__card{max-width:100%;padding:26px 22px 28px;}
+    .hero__subtitle{max-width:none;}
+    .hero__actions{display:grid;grid-template-columns:1fr;}
+    .hero__actions .btn{width:100%;}
+    .hero__cue{display:none;}
+  }
+  @media (max-width:600px){
+    .flip-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero__card{animation:none;}
+    .hero__cue,.marquee-track{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @keyframes heroIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="container">
+    <a href="#" class="logo" aria-label="Primeira Camada — início">
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Símbolo Primeira Camada" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pcMarkNav" x1="0" y1="0" x2="1" y2=".62">
+            <stop offset="0" stop-color="#FF8A63"/><stop offset="1" stop-color="#C94E29"/>
+          </linearGradient>
+        </defs>
+        <rect x="15" y="41" width="34" height="10" rx="5" fill="#7E9DD1" opacity=".30"/>
+        <rect x="12" y="29" width="40" height="10" rx="5" fill="#7E9DD1" opacity=".58"/>
+        <g transform="rotate(-13 15 23)"><rect x="10" y="17.5" width="44" height="11" rx="5.5" fill="url(#pcMarkNav)"/></g>
+        <circle cx="51" cy="12" r="7" fill="#FF8A63" opacity=".2"/>
+        <circle cx="51" cy="12" r="3.4" fill="#FF8A63"/>
+      </svg>
+      <span class="logo-word">
+        <b>Primeira Camada</b>
+        <span>Protocolo · Soft Skills</span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#ecossistema">Ecossistema</a></li>
+        <li><a href="#oferta">Oferta</a></li>
+      </ul>
+      <a href="#" class="btn cta-kiwify">Garantir Vaga</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO (fundo: Muro.jpg) ===================== -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__card">
+      <p class="hero__eyebrow">O Protocolo Para Destravar Suas Soft Skills</p>
+      <h1 class="hero__title">O topo não é técnico.<br>É a sua <span>Zona de Desconforto</span>.</h1>
+      <p class="hero__subtitle">Você é competente tecnicamente — mas trava ao negociar, dar feedback ou se posicionar. Chegou a hora de treinar a primeira camada, a base que sustenta tudo o que vem depois.</p>
+      <div class="hero__actions">
+        <a href="#oferta" class="btn cta-kiwify">Começar a Subir →</a>
+        <a href="#metodo" class="btn ghost">Ver o método</a>
+      </div>
+      <ul class="hero__trust">
+        <li>▶ <b>50</b> aulas de 5–10 min</li>
+        <li>▦ <b>10</b> módulos práticos</li>
+        <li>📄 Certificado <b>automático</b></li>
+      </ul>
+    </div>
+  </div>
+  <span class="hero__cue">role para conhecer o método ↓</span>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<section class="marquee-section">
+  <div class="marquee-track" id="marquee-track"></div>
+</section>
+
+<!-- ===================== PROBLEMA ===================== -->
+<section class="problema">
+  <div class="problema-bg"></div>
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">A dor pós-pandemia</div>
+      <h2 style="margin-top:16px;">Sua trava não é técnica. É social.</h2>
+      <p>Depois da pandemia, um padrão se repetiu: gente boa tecnicamente, travada na hora de agir com pessoas.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="icon">🗨️</span>
+        <h3>Trava na Comunicação</h3>
+        <p>Sob pressão, a mensagem sai truncada. Sem estrutura para falar e escutar de verdade, o mal-entendido vira rotina.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">💸</span>
+        <h3>Medo de Negociar</h3>
+        <p>Cede demais ou briga demais. Sem repertório para transformar diferença em acordo, você perde espaço — e dinheiro.</p>
+      </div>
+      <div class="problem-card">
+        <span class="icon">🧊</span>
+        <h3>Trava ao Dar Feedback</h3>
+        <p>Vira bronca, vira mágoa, ou simplesmente não acontece. Sem estrutura, o retorno que geraria crescimento é evitado.</p>
+      </div>
+    </div>
+    <p class="problem-quote">“Não foi falta de conteúdo. Foi falta de <span>jogo de cintura</span> pra me comunicar sob pressão.”</p>
+  </div>
+</section>
+
+<!-- ===================== MÓDULOS ===================== -->
+<section class="modulos" id="metodo">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">A trilha completa</div>
+      <h2 style="margin-top:16px;">10 Módulos. 50 Pílulas. 1 Método.</h2>
+      <p>Da fundação (quem eu sou) até o posicionamento de carreira — passe o mouse e veja a aplicação prática de cada módulo.</p>
+    </div>
+    <div class="flip-grid" id="flip-grid"></div>
+    <p class="flip-hint">💡 passe o mouse (ou toque) no card para ver o que você aplica na prática</p>
+  </div>
+</section>
+
+<!-- ===================== ECOSSISTEMA ===================== -->
+<section class="ecosistema" id="ecossistema">
+  <div class="eco-bg"></div>
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">O ecossistema completo</div>
+      <h2 style="margin-top:16px;">Sua evolução não termina aqui.</h2>
+      <p>O Protocolo Primeira Camada é a base sólida de um caminho progressivo — do diagnóstico à prática contínua.</p>
+    </div>
+    <div class="eco-track">
+      <div class="eco-card">
+        <div class="eco-step-badge">🔍</div>
+        <div class="eco-phase">Diagnóstico · Ao vivo</div>
+        <h3>Zona de Desconforto</h3>
+        <p>Turma ao vivo com roleplay e simulação — expõe suas travas na prática, em grupo pequeno.</p>
+        <div class="eco-price">R$ <span>697</span></div>
+      </div>
+      <div class="eco-card current">
+        <span class="eco-current-flag">Você está aqui</span>
+        <div class="eco-step-badge">🧱</div>
+        <div class="eco-phase">Base sólida · EAD</div>
+        <h3>Protocolo Primeira Camada</h3>
+        <p>O método completo em microlearning, no seu ritmo, com certificado. A fundação para tudo o que vem depois.</p>
+        <div class="eco-price">R$ <span>497</span></div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-step-badge">🚀</div>
+        <div class="eco-phase">Prática contínua · Mentoria</div>
+        <h3>Laboratório de Skills</h3>
+        <p>Comunidade de assinatura com roleplay avançado ao vivo — o espaço para testar suas skills sem julgamento.</p>
+        <div class="eco-price">a partir de R$ <span>197</span>/mês</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OFERTA FINAL + FAQ ===================== -->
+<section class="oferta" id="oferta">
+  <div class="container">
+    <div class="offer-wrap">
+      <div class="offer-card">
+        <div class="tag">Oferta Protocolo Primeira Camada</div>
+        <div class="anchor-price">Turma ao vivo equivalente: R$ 697</div>
+        <div class="main-price">R$ 497</div>
+        <div class="installment">ou 12x de R$ 49,90 no cartão</div>
+        <ul>
+          <li>Acesso vitalício aos 10 módulos (50 aulas de 5 a 10 min)</li>
+          <li>Workbooks em PDF de cada módulo</li>
+          <li>Quizzes de fixação + certificado automático</li>
+          <li>Comunidade de apoio entre alunos</li>
+        </ul>
+        <a href="#" class="btn block cta-kiwify">Garantir Minha Vaga Agora</a>
+        <p class="safe-note">🔒 Compra 100% segura processada pela Kiwify</p>
+      </div>
+
+      <div>
+        <div class="section-head" style="text-align:left;margin:0 0 24px;">
+          <div class="tag">Dúvidas frequentes</div>
+          <h2 style="margin-top:16px;font-size:clamp(24px,3vw,32px);">Perguntas sobre acesso e suporte</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <div class="faq-q"><span>Por quanto tempo tenho acesso ao curso?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>O acesso é vitalício. É um curso perpétuo — você entra, estuda no seu ritmo e pode revisitar os módulos sempre que precisar.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Como funciona o certificado?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Liberado automaticamente na plataforma após concluir os 10 quizzes de módulo (nota mínima 70%) e a avaliação final de aplicação prática.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Em quais dispositivos posso assistir?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Em qualquer dispositivo com internet — celular, tablet ou computador — direto na área de membros vinculada à sua compra na Kiwify.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Preciso ter conhecimento prévio?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Não. O método começa do zero, em ordem pedagógica — da fundação (autoconhecimento) até o posicionamento de carreira.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>E se eu tiver dúvidas durante o curso?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Você tem acesso à comunidade de apoio entre alunos da trilha para trocar experiências e tirar dúvidas práticas de aplicação.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>O que vem depois do Protocolo?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Quem quer continuar treinando ao vivo tem acesso à oferta do Laboratório de Skills, nossa mentoria em assinatura por R$ 197/mês.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-sig">
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Símbolo Primeira Camada" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pcMarkFoot" x1="0" y1="0" x2="1" y2=".62">
+            <stop offset="0" stop-color="#FF8A63"/><stop offset="1" stop-color="#C94E29"/>
+          </linearGradient>
+        </defs>
+        <rect x="15" y="41" width="34" height="10" rx="5" fill="#7E9DD1" opacity=".30"/>
+        <rect x="12" y="29" width="40" height="10" rx="5" fill="#7E9DD1" opacity=".58"/>
+        <g transform="rotate(-13 15 23)"><rect x="10" y="17.5" width="44" height="11" rx="5.5" fill="url(#pcMarkFoot)"/></g>
+        <circle cx="51" cy="12" r="7" fill="#FF8A63" opacity=".2"/>
+        <circle cx="51" cy="12" r="3.4" fill="#FF8A63"/>
+      </svg>
+      <span class="sig-word">
+        <b>Primeira Camada</b>
+        <span>Protocolo · Soft Skills</span>
+      </span>
+    </div>
+    <p>Parte do Ecossistema de Soft Skills — treino real, não teoria. <span class="coral-dot">●</span> pay.kiwify.com.br</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="price-mini">R$ 497 <span>ou 12x R$49,90</span></div>
+  <a href="#oferta" class="btn cta-kiwify">Quero Vaga</a>
+</div>
+
+<script>
+/* ============ CONFIG: LINK DE CHECKOUT DA KIWIFY ============
+   Substitua a URL abaixo pelo link real do seu checkout na Kiwify. */
+const KIWIFY_CHECKOUT_URL = "https://pay.kiwify.com.br/SEU-LINK-DE-CHECKOUT-AQUI";
+document.querySelectorAll('.cta-kiwify').forEach(el => {
+  el.setAttribute('href', KIWIFY_CHECKOUT_URL);
+  el.setAttribute('target', '_blank');
+  el.setAttribute('rel', 'noopener');
+});
+
+/* ============ MARQUEE CONTENT ============ */
+const marqueeItems = [
+  "10 Módulos", "50 Aulas em Microlearning", "Certificado Automático",
+  "Treino Real, Não Teoria", "R$497 à Vista ou 12x R$49,90", "Acesso Vitalício"
+];
+const marqueeHTML = marqueeItems.map(t => `<span>✦ ${t}</span>`).join('');
+document.getElementById('marquee-track').innerHTML =
+  `<div class="marquee-group">${marqueeHTML}</div><div class="marquee-group">${marqueeHTML}</div>`;
+
+/* ============ MÓDULOS (Cards Flip 3D) ============
+   Imagens em card-img/ (nomes web-safe, prontos p/ hospedagem). */
+const modulos = [
+  {n:1,tag:"Fundamentos",bg:"url('card-img/01-relacionamento-interpessoal.jpg')",title:"Relacionamento Interpessoal e Autoconhecimento",front:"Descubra seu perfil comportamental e os pilares para se conectar melhor com qualquer pessoa.",back:["Teste DISC para identificar seu perfil comportamental","5 pilares de relação: cordialidade, empatia, ética","Trilema \"quero, posso, devo?\" para decisões conscientes"]},
+  {n:2,tag:"Autogestão",bg:"url('card-img/02-inteligencia-emocional.jpg')",title:"Inteligência Emocional",front:"A pausa entre estímulo e resposta que separa quem trava de quem resolve.",back:["Diferencie emoção de sentimento na prática","10 passos para treinar IE no dia a dia","Desenvolva resiliência para não travar sob pressão"]},
+  {n:3,tag:"Expressão",bg:"url('card-img/03-comunicacao-linguagem.jpg')",title:"Comunicação e Linguagem",front:"Escuta ativa e linguagem corporal para transmitir exatamente o que você quer.",back:["Identifique os 4 perfis de comunicador","Pratique escuta ativa sem interromper","Ajuste sua linguagem corporal para gerar confiança"]},
+  {n:4,tag:"Aplicação",bg:"url('card-img/04-feedback.jpg')",title:"Feedback",front:"Modelo SCI para dar e receber feedback sem virar bronca.",back:["Estrutura Situação-Comportamento-Impacto (SCI)","Fases emocionais de quem recebe feedback (SARA)","Técnica do sanduíche aplicada corretamente"]},
+  {n:5,tag:"Autogestão",bg:"url('card-img/05-gestao-do-tempo.jpg')",title:"Gestão do Tempo",front:"Mapeie seus ladrões de tempo e priorize o que realmente importa.",back:["Autodiagnóstico da sua agenda real","Aprenda a dizer não sem culpa","Plano de ação com 3 mudanças imediatas"]},
+  {n:6,tag:"Raciocínio",bg:"url('card-img/06-tomada-de-decisao.jpg')",title:"Tomada de Decisão",front:"Modelo de 5 etapas para decidir com estrutura, não por impulso.",back:["Identifique os 5 vieses cognitivos mais comuns","Aplique a Matriz SWOT em decisões reais","Estudo de caso guiado passo a passo"]},
+  {n:7,tag:"Ação",bg:"url('card-img/07-negociacao.jpg')",title:"Negociação",front:"Transforme diferenças em acordos com os 4 perfis de negociador.",back:["Negociação cooperativa x competitiva","Reconheça o perfil do outro lado da mesa","Monte seu roteiro pessoal de negociação"]},
+  {n:8,tag:"Grupo",bg:"url('card-img/08-lideranca.jpg')",title:"Liderança e Gestão de Pessoas",front:"Líder dissonante ou ressonante? Descubra e aplique a CNV.",back:["70% do desempenho vem do líder (Gallup/Harvard)","Comunicação não violenta na liderança","Diagnóstico de maturidade em liderança"]},
+  {n:9,tag:"Mindset",bg:"url('card-img/09-criatividade-inovacao.jpg')",title:"Criatividade e Inovação",front:"Criatividade é treino: da ideia bloqueada à execução com PDCA.",back:["Supere os 5 P's que bloqueiam ideias","Brainstorming aplicado a problemas reais","Ciclo PDCA para tirar ideias do papel"]},
+  {n:10,tag:"Capstone",bg:"url('card-img/10-marketing-pessoal.jpg')",title:"Marketing Pessoal e Benchmarking",front:"Construa sua marca pessoal e evolua sem copiar ninguém.",back:["Elevator pitch de 30 segundos sobre você","Benchmarking sem cópia: aprenda com os melhores","Evite os erros que sabotam sua reputação"]}
+];
+
+const grid = document.getElementById('flip-grid');
+grid.innerHTML = modulos.map(m => `
+  <div class="flip-card" tabindex="0" role="button" aria-label="Módulo ${m.n}: ${m.title}">
+    <div class="flip-card-inner">
+      <div class="flip-face flip-front" style="--mod-bg:${m.bg}">
+        <span class="mod-num">${String(m.n).padStart(2,'0')}</span>
+        <span class="mod-tag">${m.tag}</span>
+        <h3>${m.title}</h3>
+        <p>${m.front}</p>
+      </div>
+      <div class="flip-face flip-back">
+        <div class="mod-tag-back">Aplicação prática</div>
+        <ul>${m.back.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* toque em telas móveis alterna a flip class */
+grid.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
+    if (window.matchMedia('(hover: none)').matches) {
+      card.classList.toggle('is-flipped');
+    }
+  });
+});
+
+/* ============ FAQ ACCORDION ============ */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ============ NAVBAR: fica sólida ao rolar ============ */
+(function(){
+  const nav = document.querySelector('.navbar');
+  if (!nav) return;
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+</body>
+</html>
